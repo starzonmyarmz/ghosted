@@ -725,7 +725,7 @@
     scale.append(mark);
   }
 
-  // The ghosts in the dial follow the controls: Haunt fades them in,
+  // The ghosts in the dial follow the controls: Blend fades them in,
   // Drift sets how far they wander, Spook widens their eyes, Distance
   // moves the needle and Voices hides the loose pair.
   function decorate(p) {
@@ -954,7 +954,7 @@
     const version = new URLSearchParams(location.search).get("version") ?? "0.0.0";
     const pct = (n) => `${Math.round(n * 100)}%`;
     const specs = [
-      { id: "haunt", name: "Haunt", steps: 0, default: 0.5, text: pct },
+      { id: "haunt", name: "Blend", steps: 0, default: 0.5, text: pct },
       { id: "distance", name: "Distance", steps: 0, default: distanceAt(20), text: (n) => `${Math.round(5 + 145 * n * n)} ms` },
       { id: "drift", name: "Drift", steps: 0, default: 0.5, text: pct },
       { id: "spook", name: "Spook", steps: 0, default: 0.5, text: pct },

@@ -36,7 +36,7 @@ impl Default for GhostedParams {
     fn default() -> Self {
         let c = Controls::default();
         Self {
-            haunt: percent("Haunt", c.haunt as f32),
+            haunt: percent("Blend", c.haunt as f32),
             distance: FloatParam::new(
                 "Distance",
                 c.distance_ms as f32,

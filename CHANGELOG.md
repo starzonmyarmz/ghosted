@@ -4,6 +4,9 @@ What changed for people using Ghosted, newest first. Code-only work stays in the
 
 ## [Unreleased]
 
+### Changed
+- The Haunt knob is now called Blend, the same name the wet/dry knob has in the other plugins. It works the same, and saved projects keep their setting.
+
 ## [0.2.0] - 2026-11-23
 
 ### Added
