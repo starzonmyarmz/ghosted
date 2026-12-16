@@ -4,6 +4,9 @@ What changed for people using Ghosted, newest first. Code-only work stays in the
 
 ## [Unreleased]
 
+### Added
+- Install it on macOS with Homebrew: `brew install --cask starzonmyarmz/tap/ghosted`, or every plugin at once with the `starzonmyarmz/tap/audio-plugins` cask. The cask clears the quarantine flag, so your DAW loads it without the Terminal step.
+
 ### Changed
 - The Haunt knob is now called Blend, the same name the wet/dry knob has in the other plugins. It works the same, and saved projects keep their setting.
 
