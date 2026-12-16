@@ -2,7 +2,7 @@
 
 Drifting double-tracking ghosts, from ADT to slapback: a VST3 and CLAP plugin
 
-<img src="docs/ghosted.png" width="434" alt="Ghosted, a vintage walnut and cream bakelite radio with an amber dial full of ghosts, a brass Ghosted badge in a puffy font on the speaker grille, a brass Distance tuning knob, 2 and 4 ghost band keys, and Haunt, Drift and Spook knobs, and a chrome footswitch under an amber pilot lamp">
+<img src="docs/ghosted.png" width="434" alt="Ghosted, a vintage walnut and cream bakelite radio with an amber dial full of ghosts, a brass Ghosted badge in a puffy font on the speaker grille, a brass Distance tuning knob, 2 and 4 ghost band keys, and Blend, Drift and Spook knobs, and a chrome footswitch under an amber pilot lamp">
 
 For guitar, vocals or anything else, on macOS and Windows. It adds two
 or four delayed copies of the input that wander in time like extra
@@ -28,7 +28,7 @@ instead of clicking.
 
 | Control | Range | What it does |
 |---|---|---|
-| Haunt | 0–100% | Wet mix. The dry signal turns down as the ghosts come up |
+| Blend | 0–100% | Mixes the ghosts with the dry signal: the dry turns down as the ghosts come up |
 | Distance | 5–150 ms | Base delay. Under about 40 ms it thickens like double tracking; above 80 ms it's a slapback |
 | Drift | 0–100% | How far (up to 32 ms) and how fast (0.1–0.9 Hz) the ghosts wander, and how far the loose pair strays from the tight pair |
 | Spook | 0–100% | How far (up to 20 ms) and how long (15–165 ms) each pick attack pushes the ghosts early or late |
@@ -41,7 +41,7 @@ turn the ghosts on and off; the pilot lamp shows which.
 
 ## Tips
 
-- For classic ADT, keep Distance under 30 ms and Haunt around 50%.
+- For classic ADT, keep Distance under 30 ms and Blend around 50%.
 - For a '50s slapback on a vocal or a rockabilly guitar, set Voices to 2,
   Distance to 90–130 ms, and Drift low.
 - Turn Spook down on strummed parts, where every strum is a transient

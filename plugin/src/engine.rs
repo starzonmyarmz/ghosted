@@ -102,6 +102,17 @@ fn flush(x: f64) -> f64 {
     }
 }
 
+/// One step of a one-pole glide, landing on the target once it's within
+/// 1e-12 so a glide toward 0 never decays into subnormals.
+fn settle(value: f64, target: f64, a: f64) -> f64 {
+    let next = value + (target - value) * a;
+    if (target - next).abs() < 1e-12 {
+        target
+    } else {
+        next
+    }
+}
+
 /// xorshift64*, so renders repeat exactly.
 struct Rng(u64);
 
@@ -130,8 +141,8 @@ impl Glide {
     fn toward(&mut self, target: &Glide, a: f64) {
         self.base += ((target.base - self.base) * a).clamp(-MAX_SLEW, MAX_SLEW);
         self.depth += ((target.depth - self.depth) * a).clamp(-MAX_SLEW, MAX_SLEW);
-        self.gl += (target.gl - self.gl) * a;
-        self.gr += (target.gr - self.gr) * a;
+        self.gl = settle(self.gl, target.gl, a);
+        self.gr = settle(self.gr, target.gr, a);
     }
 }
 
@@ -324,7 +335,7 @@ impl Engine {
                 self.trighang = self.trighang_max;
             }
 
-            self.dry += (self.dry_target - self.dry) * self.glide;
+            self.dry = settle(self.dry, self.dry_target, self.glide);
             let (mut wl, mut wr) = (0.0, 0.0);
             for v in &mut self.voices {
                 v.now.toward(&v.target, self.glide);
